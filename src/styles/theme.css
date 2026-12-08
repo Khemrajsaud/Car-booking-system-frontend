@@ -1,0 +1,154 @@
+@theme {
+  /* Raw palette: Harbor. Edit here to re-brand. */
+  --color-brand-50:  #eff4ff;
+  --color-brand-100: #dce7ff;
+  --color-brand-200: #bfd2ff;
+  --color-brand-300: #93b3ff;
+  --color-brand-400: #6089fa;
+  --color-brand-500: #3b66f0;
+  --color-brand-600: #2a4fdb;
+  --color-brand-700: #2140b5;
+  --color-brand-800: #1f3792;
+  --color-brand-900: #1e3175;
+  --color-brand-950: #141e47;
+
+  --color-accent-50:  #fff8eb;
+  --color-accent-100: #feebc8;
+  --color-accent-400: #f8b84a;
+  --color-accent-500: #f5a524;
+  --color-accent-600: #d98206;
+
+  --color-neutral-50:  #f6f7f9;
+  --color-neutral-100: #eef1f5;
+  --color-neutral-200: #dfe4eb;
+  --color-neutral-300: #c5cdd8;
+  --color-neutral-400: #8a96a8;
+  --color-neutral-500: #6b778a;
+  --color-neutral-600: #526074;
+  --color-neutral-700: #3a4659;
+  --color-neutral-800: #232d3f;
+  --color-neutral-900: #0e1726;
+  --color-neutral-950: #080e1a;
+
+  /* Fonts */
+  --font-sans:    "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+
+  /* Shape */
+  --radius-control: 0.625rem;
+  --radius-card:    0.875rem;
+  --radius-hero:    1.25rem;
+
+  /* Elevation (soft, low opacity) */
+  --shadow-card: 0 1px 2px rgb(14 23 38 / 0.04), 0 4px 16px rgb(14 23 38 / 0.06);
+  --shadow-pop:  0 8px 30px rgb(14 23 38 / 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  --bg:             var(--color-neutral-50);
+  --surface:        #ffffff;
+  --surface-muted:  var(--color-neutral-100);
+  --border:         var(--color-neutral-200);
+  --border-strong:  var(--color-neutral-400);
+  --text:           var(--color-neutral-900);
+  --text-muted:     var(--color-neutral-600);
+
+  --primary:        var(--color-brand-600);
+  --primary-hover:  var(--color-brand-700);
+  --primary-soft:   var(--color-brand-50);
+  --on-primary:     #ffffff;
+  --on-primary-soft: var(--color-brand-700);
+
+  --accent:         var(--color-accent-500);
+  --accent-soft:    var(--color-accent-50);
+  --on-accent:      var(--color-neutral-900);
+
+  --success: #0b7a55;  --success-soft: #e8f7f0;  --on-success-soft: #0b6b4a;
+  --warning: #b45309;  --warning-soft: #fef3e0;  --on-warning-soft: #8a4b05;
+  --danger:  #c62828;  --danger-soft:  #fdecec;  --on-danger-soft:  #a61e1e;
+
+  --focus:          var(--color-brand-500);
+  --image-scrim:    rgb(14 23 38 / 0.55);
+  --on-image:       #ffffff;
+}
+
+/* Semantic utilities */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-on-success-soft: var(--on-success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-on-warning-soft: var(--on-warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger-soft: var(--on-danger-soft);
+  --color-focus: var(--focus);
+  --color-image-scrim: var(--image-scrim);
+  --color-on-image: var(--on-image);
+}
+
+/* Type scale */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@utility type-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
